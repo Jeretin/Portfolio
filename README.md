@@ -1,135 +1,143 @@
-# Portfolio
+# Game Developer Portfolio
 
-Yhden sivun portfolio. Tehty tavallisella HTML:llä, CSS:llä ja JavaScriptillä. Build-vaihetta tai riippuvuuksia ei ole.
+A one-page portfolio site for a Unity game developer. It shows a hero section, a grid of game cards with detail pop-ups, an about section with skills, and a contact section.
 
-## Sivun ajaminen omalla koneella
+Built with plain HTML, CSS and JavaScript. There is no build step, framework or dependency: every piece of text and every game lives in two plain data files, so updating the site means editing those files and nothing else.
 
-Sivun voi avata kaksoisklikkaamalla `index.html`-tiedostoa. Suosittelen kuitenkin pientä paikallista palvelinta, jolloin kaikki toimii samoin kuin julkaistuna:
+## Features
 
-```powershell
+- **Data-driven content:** all text, links and games come from `content/site.js` and `content/games.js`.
+- **Game detail pop-ups:** a native `<dialog>` with a trailer, screenshots, description, role, tools and project facts.
+- **Deep links:** every game has its own URL (`/#game-id`), and the browser back button closes the pop-up.
+- **Responsive:** layouts for desktop, tablet and mobile.
+- **Accessible:** keyboard and focus handling, a skip link, and respect for `prefers-reduced-motion`.
+- **Works anywhere:** runs from any static host, or by opening `index.html` directly.
+
+## Running locally
+
+Opening `index.html` in a browser works. A local server behaves exactly like the published site, though:
+
+```bash
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Avaa sitten selaimessa <http://127.0.0.1:8000>.
+Then open <http://127.0.0.1:8000>. Refresh the page after saving a change.
 
-## Mistä mitäkin muutetaan
+## Where things live
 
-| Mitä | Missä |
+| What | Where |
 |---|---|
-| Kaikki tekstit, linkit ja taidot | `content/site.js` |
-| Pelit ja pelien pop-upit | `content/games.js` |
-| Värit, fontit, koot, varjot, pyöristykset | `css/tokens.css` |
-| Selaimen välilehden otsikko, kuvaus ja jakoesikatselu (Open Graph) | `index.html`:n `<head>` |
-| CV ja kuvat | `assets/` |
+| All text, links and skills | `content/site.js` |
+| Games and their pop-ups | `content/games.js` |
+| Colours, fonts, sizes, shadows, radii | `css/tokens.css` |
+| Browser tab title, description and link preview (Open Graph) | `<head>` of `index.html` |
+| CV and images | `assets/` |
 
-Hakukoneiden ja jakoesikatselun tiedot ovat `index.html`:ssä eivätkä `site.js`:ssä, koska LinkedIn ja Discord eivät aja JavaScriptiä.
+SEO and link-preview metadata live in `index.html` rather than `site.js`, because link-preview crawlers such as LinkedIn and Discord do not run JavaScript.
 
-### Tekstit (`content/site.js`)
+## Editing content
 
-- Tekstiä muutetaan suoraan lainausmerkkien sisältä.
-- Jos tekstissä on lainausmerkki `"`, kirjoita se muodossa `\"`.
-- Otsikossa `[[näin]]` merkitty teksti saa korostuslaatikon. Laatikon värin voi vaihtaa kentällä `hero.highlightColor`.
-- `{year}` korvautuu kuluvalla vuodella.
+### Text (`content/site.js`)
 
-### Linkit
+- Edit text directly between the quotes.
+- To use a double quote inside a text, write it as `\"`.
+- In the hero headline, text marked `[[like this]]` gets the highlight box. Its colour is set with `hero.highlightColor`.
+- `{year}` is replaced with the current year.
+- Small UI labels such as "Open details →", "★ Featured", "My role" and "Built with" are in the `ui` object.
 
-Jokainen linkki kirjoitetaan vain kerran `links`-objektiin:
+### Links
+
+Each link is written once, in the `links` object:
 
 ```js
 links: {
   cv: "assets/cv.pdf",
-  email: "jere@example.com",          // mailto: lisätään automaattisesti
-  itch: "https://jere.itch.io",
+  email: "you@example.com",            // mailto: is added automatically
+  itch: "https://you.itch.io",
   github: "https://github.com/…",
   linkedin: "https://www.linkedin.com/in/…"
 }
 ```
 
-Painikkeet viittaavat linkkeihin nimellä (`href: "cv"`). CV:n vaihtaminen yhdestä kohdasta päivittää siis kaikki neljä Download CV -painiketta.
+Buttons refer to links by key (`href: "cv"`), so changing the CV path in one place updates every "Download CV" button.
 
-- **Tyhjä linkki** (`""`) piilottaa kaikki painikkeet, jotka käyttävät sitä.
-- Painikkeen `href` voi olla myös ankkuri (`"#games"`) tai suora osoite.
-- Ulkoiset linkit ja PDF:t aukeavat uuteen välilehteen.
+- An **empty link** (`""`) hides every button that uses it.
+- A button's `href` can also be an anchor (`"#games"`) or a full URL.
+- External links and PDFs open in a new tab.
 
-Painikkeen kentät: `{ label, href, style, shadow }`.
+Button fields: `{ label, href, style, shadow }`.
 
-- **`style`**: `dark`, `yellow`, `white`, `mint`, `pink` tai `blue`.
-- **`shadow`** (valinnainen): varjon väri, esim. `"tomato"`.
+- **`style`**: `dark`, `yellow`, `white`, `mint`, `pink` or `blue`.
+- **`shadow`** (optional): the shadow colour, e.g. `"tomato"`.
 
-### Värit
+### Colours
 
-Värit annetaan niminä: `yellow`, `mint`, `pink`, `periwinkle`, `tomato`, `blue`, `white`.
+Colours are given by name: `yellow`, `mint`, `pink`, `periwinkle`, `tomato`, `blue`, `white`.
 
-Itse värisävyt ovat tiedostossa `css/tokens.css`. Jos muutat siellä esim. `--mint`-värin, muutos näkyy kaikkialla.
+The actual values are in `css/tokens.css`. Changing `--mint` there, for example, changes it everywhere on the site.
 
-## Uuden pelin lisääminen
+## Adding a game
 
-1. Tee kansio `assets/games/<pelin-id>/` ja lisää sinne kuvat. 16:9-kuvasuhde, esim. 1280×720, toimii parhaiten.
-2. Kopioi `content/games.js`:ssä yksi peliobjekti `{ … },` ja liitä se listaan siihen kohtaan, jossa pelin halutaan näkyvän.
-3. Vaihda `id` ja sisällöt.
+1. Create a folder `assets/games/<game-id>/` and put the images there. A 16:9 aspect ratio (e.g. 1280×720) works best.
+2. In `content/games.js`, copy one game object `{ … },` and paste it into the list where the game should appear.
+3. Change the `id` and the content:
    - **`id`**:
-     - vain pieniä kirjaimia, numeroita ja väliviivoja (esim. `snow-siege`)
-     - pop-up aukeaa suoraan osoitteella `…/#snow-siege`
-     - ei saa olla `top`, `hero`, `games`, `about` tai `contact`.
-   - **`color`**: jos jätät sen pois, peli saa seuraavan värin kierrosta keltainen → minttu → pinkki → periwinkle.
-   - **`featured: true`** lisää "★ Featured" -tagin.
-   - **`cover`**: kansikuvan polku. Tyhjä arvo näyttää värillisen placeholderin.
-   - **`roles`**: roolisi projektissa, esim. `["Gameplay programmer", "Level designer"]`.
-   - **`tools`**: työkalut ja tekniikat, esim. `["Unity", "C#", "Claude Code"]`.
-   - Roolit ja työkalut kirjoitetaan vain kerran, ja ne näkyvät sekä kortissa (My role, Built with) että pop-upissa (My role, Tools & tech). Tyhjä lista piilottaa rivin.
-4. Pop-up (`detail`):
-   - **`trailer`**: `{ type: "youtube", src: "VIDEON_ID" }` (ID on YouTube-osoitteen `v=`-osa), `{ type: "video", src: "….mp4" }` tai `{ type: "gif", src: "….gif" }`.
-     - Tyhjä `src` näyttää placeholderin.
-     - Jos traileria ei ole, **poista koko `trailer`-rivi**.
-   - **`screenshots`**: lista kuvia, joissa on `src` ja `alt`. Tyhjä `src` näyttää placeholderin.
-   - **`about`**: kappale pelistä. **`built`**: lista bulletteja.
-   - **`facts`**: vapaa lista `{ label, value }`-pareja (esim. Team, Time, Year). Ne näkyvät tietolaatikossa roolien ja työkalujen alla katkoviivan jälkeen. Rivejä voi lisätä tai poistaa.
-   - **`actions`**: painikkeet. Tyhjä `href` piilottaa painikkeen.
+     - lowercase letters, numbers and hyphens only (e.g. `snow-siege`)
+     - the pop-up opens directly at `…/#snow-siege`
+     - must not be `top`, `hero`, `games`, `about` or `contact`.
+   - **`color`**: if omitted, the game gets the next colour in the cycle yellow → mint → pink → periwinkle.
+   - **`featured: true`** adds a "★ Featured" tag to the card.
+   - **`cover`**: path to the cover image. An empty value shows a coloured placeholder.
+   - **`roles`**: your roles on the project, e.g. `["Gameplay programmer", "Level designer"]`.
+   - **`tools`**: tools and tech, e.g. `["Unity", "C#", "Claude Code"]`.
+   - Roles and tools are written once and appear both on the card ("My role", "Built with") and in the pop-up ("My role", "Tools & tech"). An empty list hides the row.
+4. The pop-up (`detail`):
+   - **`trailer`**: `{ type: "youtube", src: "VIDEO_ID" }` (the `v=` part of the YouTube URL), `{ type: "video", src: "….mp4" }` or `{ type: "gif", src: "….gif" }`.
+     - An empty `src` shows a placeholder.
+     - If there is no trailer, **remove the whole `trailer` line**.
+   - **`screenshots`**: a list of images with `src` and `alt`. An empty `src` shows a placeholder.
+   - **`about`**: a paragraph about the game. **`built`**: a list of bullet points.
+   - **`facts`**: a free list of `{ label, value }` pairs (e.g. Team, Time, Year). They appear in the details box below the roles and tools, after a dashed divider. Add or remove rows freely.
+   - **`actions`**: buttons. An empty `href` hides the button.
 
-Pelin voi poistaa poistamalla sen objektin. Järjestystä vaihdetaan siirtämällä objekteja.
+To remove a game, delete its object. To reorder games, move the objects.
 
-## Uuden osion lisääminen
+## Adding a section
 
-Esimerkkinä "Game jams" -osio:
+Using a "Game jams" section as an example:
 
-1. **Data**: lisää `content/site.js`:ään esim. `jams: { heading: "Game jams", items: [...] }`.
-2. **Säiliö**: lisää `index.html`:ään `<main>`-elementin sisälle haluamaasi kohtaan
-   `<section id="jams" class="jams" aria-labelledby="jams-title"></section>`.
-3. **Renderöinti**: kirjoita `js/render.js`:ään funktio `renderJams()` muiden render-funktioiden malliin ja kutsu sitä tiedoston lopussa.
-   - Käytä apufunktioita `el()`, `button()`, `tags()` ja `media()`.
-   - Anna otsikolle `id="jams-title"`.
-4. **Tyylit**: lisää `css/sections.css`:ään. Valmiita komponentteja ovat `.btn`, `.card`, `.chip`, `.tag`, `.pill` ja `.section-title`.
-5. **Navigaatio** (valinnainen): lisää `nav.items`-listaan `{ label: "Jams", target: "jams" }`.
+1. **Data**: add e.g. `jams: { heading: "Game jams", items: [...] }` to `content/site.js`.
+2. **Container**: add `<section id="jams" class="jams" aria-labelledby="jams-title"></section>` inside `<main>` in `index.html`, where the section should appear.
+3. **Rendering**: write a `renderJams()` function in `js/render.js`, following the other render functions, and call it at the end of the file.
+   - Use the helpers `el()`, `button()`, `tags()` and `media()`.
+   - Give the heading `id="jams-title"`.
+4. **Styles**: add them to `css/sections.css`. Ready-made components include `.btn`, `.card`, `.chip`, `.tag`, `.pill` and `.section-title`.
+5. **Navigation** (optional): add `{ label: "Jams", target: "jams" }` to `nav.items`.
 
-## Tiedostorakenne
+## Troubleshooting
+
+- **The page is blank or a section is missing:** usually a syntax error in a content file, such as a missing comma after a field or a missing quote. Open the browser console (F12 → Console); it shows the file and line number.
+- **An image does not show:** check that the path is relative to `index.html` (e.g. `assets/games/my-game/cover.jpg`) and that the file name matches exactly, including upper and lower case.
+
+## Project structure
 
 ```
-index.html          runko ja <head>
-content/site.js     tekstit ja linkit
-content/games.js    pelit
-css/tokens.css      design tokenit
-css/base.css        reset, typografia, layout
-css/components.css  painikkeet, tagit, chipit, kortit
-css/sections.css    osioiden tyylit, pop-up, responsiivisuus
-js/render.js        rakentaa osiot datasta
-js/modal.js         pelin pop-up
-assets/             CV ja kuvat
+index.html          page skeleton and <head>
+content/site.js     text and links
+content/games.js    games
+css/tokens.css      design tokens
+css/base.css        reset, typography, layout
+css/components.css  buttons, tags, chips, cards
+css/sections.css    section styles, pop-up, responsive rules
+js/render.js        builds the sections from the data
+js/modal.js         game pop-up
+assets/             CV and images
 ```
 
-## Julkaisu (GitHub Pages)
+## Deployment (GitHub Pages)
 
-1. Luo GitHubiin repo ja pushaa tämä kansio sinne.
-2. Valitse repon asetuksista **Settings → Pages → Source: Deploy from a branch** ja haaraksi `main` / `(root)`.
-3. Sivu tulee näkyviin osoitteeseen `https://<käyttäjä>.github.io/<repo>/` noin minuutin kuluttua.
+1. Push this repository to GitHub.
+2. In the repository, go to **Settings → Pages**, set **Source** to **Deploy from a branch** and choose `main` / `(root)`.
+3. After about a minute the site is live at `https://<username>.github.io/<repository>/`.
 
-Sivun voi julkaista myös itch.io:ssa: pakkaa kansio zipiksi ja lataa se HTML-projektina.
-
-## Täytettävät placeholderit
-
-- [ ] CV: `assets/cv.pdf`
-- [ ] Sähköposti, itch.io-, GitHub- ja LinkedIn-linkit (`site.js` → `links`)
-- [ ] Pelien nimet, tagit, kuvaukset ja kansikuvat (`games.js`)
-- [ ] Roolit kaikille neljälle pelille ja `[Tool]`-tagit peleille 2–4 (`games.js`)
-- [ ] Varmista, kuuluuko Claude Code featured-pelin työkaluihin
-- [ ] Pop-upien trailerit, kuvakaappaukset, tekstit, tiedot ja linkit (`games.js`)
-- [ ] Jakoesikatselun kuva: `og:image` `index.html`:ssä
+Any other static host works too, as does itch.io: zip the folder and upload it as an HTML project.
