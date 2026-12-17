@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Hakukoneiden ja jakoesikatselujen tiedot. Nämä ovat tässä eivätkä site.js:ssä,
+       koska LinkedIn, Discord ym. eivät aja JavaScriptiä. -->
+  <title>Jere — Unity game developer</title>
+  <meta name="description" content="Jere is a Unity game developer from Jyväskylä, Finland, who designs gameplay systems, builds them in C#, and ships them.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jere — Unity game developer">
+  <meta property="og:description" content="Gameplay systems, built in Unity and C#. Games, CV and contact.">
+  <!-- <meta property="og:image" content="https://OMA-OSOITE/assets/og-image.png"> -->
+  <meta name="theme-color" content="#FFFBF2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23FF5B3A' stroke='%2316132B' stroke-width='3'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Osiot täytetään content/-kansion datasta (js/render.js). -->
+  <header id="top" class="site-nav"></header>
+
+  <main id="main">
+    <section id="hero" class="hero" aria-labelledby="hero-title"></section>
+    <section id="games" class="games" aria-labelledby="games-title"></section>
+    <section id="about" class="about" aria-labelledby="about-title"></section>
+    <section id="contact" class="contact" aria-labelledby="contact-title"></section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <dialog id="game-modal" class="game-modal" aria-labelledby="game-modal-title"></dialog>
+
+  <noscript>
+    <p class="noscript">This page needs JavaScript to show its content.</p>
+  </noscript>
+
+  <!-- Sisältö -->
+  <script src="content/site.js"></script>
+  <script src="content/games.js"></script>
+  <!-- Toiminnallisuus -->
+  <script src="js/render.js"></script>
+  <script src="js/modal.js"></script>
+</body>
+</html>

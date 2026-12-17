@@ -1,0 +1,58 @@
+/* Design tokenit: kaikki värit, fontit, koot, viivat, varjot ja pyöristykset.
+   Muuta ulkoasua ensisijaisesti täältä. */
+
+:root {
+  /* Värit */
+  --ink: #16132B;          /* teksti, ääriviivat, varjot, pelikaista, tummat painikkeet */
+  --paper: #FFFBF2;        /* sivun tausta, tietolaatikko */
+  --body: #3B3654;         /* leipäteksti */
+  --label: #5A5470;        /* labelit */
+  --white: #FFFFFF;
+  --yellow: #FFC93C;
+  --tomato: #FF5B3A;
+  --mint: #2ED3A0;
+  --pink: #FF8AC8;
+  --periwinkle: #8FA2FF;
+  --blue: #3D5AFE;
+  --on-ink-muted: #D3CFE8; /* vaalea teksti tummalla pohjalla */
+
+  /* Vaaleat sävyt pop-upin media-placeholdereille */
+  --tint-lilac: #EFEDFF;
+  --tint-yellow: #FFF3D1;
+  --tint-mint: #DCF8EE;
+  --tint-pink: #FFE1F1;
+
+  /* Fontit */
+  --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Fonttikoot (skaalautuvat leveyden mukaan) */
+  --fs-hero: clamp(48px, 4.2vw + 28px, 88px);
+  --fs-h2: clamp(40px, 3vw + 26px, 72px);
+  --fs-card-title: 30px;
+  --fs-body: clamp(16px, 0.25vw + 15px, 18px);
+  --fs-lead: clamp(17px, 0.4vw + 15px, 20px);
+
+  /* Viivat */
+  --line: 3px;
+  --line-thin: 2px;
+
+  /* Pyöristykset */
+  --radius-btn: 14px;
+  --radius-chip: 14px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --radius-pill: 999px;
+
+  /* Kovat offset-varjot (ei blurria) */
+  --shadow-sm: 4px;
+  --shadow-md: 6px;
+  --shadow-lg: 10px;
+  --shadow-hover: 9px;
+
+  /* Layout */
+  --content: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+
+  --ease: 160ms cubic-bezier(.2, .8, .2, 1);
+}

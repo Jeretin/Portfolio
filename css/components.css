@@ -1,0 +1,139 @@
+/* Yhteiset komponentit: button, pill, tag, chip, card, media.
+   Värin saa vaihdettua muuttujalla --c ja varjon värin muuttujalla --shadow-color. */
+
+/* ---------- Button ---------- */
+.btn {
+  --shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 48px;
+  padding: 12px 22px;
+  font: 700 16px/1.1 var(--font-body);
+  color: var(--btn-fg, var(--ink));
+  background: var(--btn-bg, var(--white));
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow) var(--shadow) 0 var(--shadow-color, var(--ink));
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+.btn--dark   { --btn-bg: var(--ink);    --btn-fg: var(--white); }
+.btn--yellow { --btn-bg: var(--yellow); }
+.btn--white  { --btn-bg: var(--white); }
+.btn--mint   { --btn-bg: var(--mint); }
+.btn--pink   { --btn-bg: var(--pink); }
+.btn--blue   { --btn-bg: var(--blue);   --btn-fg: var(--white); }
+
+.btn--sm   { --shadow: var(--shadow-sm); min-height: 40px; padding: 8px 16px; font-size: 14px; }
+.btn--pill { border-radius: var(--radius-pill); }
+.btn--flat { --shadow: 0px; }
+
+/* ---------- Hover: nosto ylös vasemmalle, varjo kasvaa ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover,
+  .lift:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-hover) var(--shadow-hover) 0 var(--shadow-color, var(--ink));
+  }
+  .btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--shadow-color, var(--ink));
+  }
+  .btn--flat:hover,
+  .btn--flat:active { transform: none; box-shadow: none; }
+}
+
+/* ---------- Pill (esim. rooli heron yläpuolella) ---------- */
+.pill {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--c, var(--mint));
+  border: var(--line-thin) solid var(--ink);
+  border-radius: var(--radius-pill);
+  font: 700 13px/1.3 var(--font-body);
+  color: var(--ink);
+}
+
+/* ---------- Tag (Genre, Platform, Featured) ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--white);
+  border: var(--line-thin) solid var(--ink);
+  border-radius: var(--radius-pill);
+  font: 700 12px/1.3 var(--font-body);
+  color: var(--ink);
+}
+.tag--featured { background: var(--tomato); }
+
+/* Rooli: tumma pill valkoisella tekstillä */
+.tag--role {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* Työkalu kortissa: pieni, lähes kulmikas, vaalea liila */
+.tag--tool {
+  padding: 2px 8px;
+  background: var(--tint-lilac);
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+/* Työkalu pop-upissa: valkoinen ääriviivoitettu chip */
+.tag--chip-sm {
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* ---------- Chip (taidot) ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chip {
+  padding: 7px 14px;
+  background: var(--c, var(--white));
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius-chip);
+  font: 700 14px/1.3 var(--font-body);
+  color: var(--ink);
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--white);
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lg) var(--shadow-lg) 0 var(--shadow-color, var(--ink));
+}
+
+/* ---------- Media-paikka (kuva tai placeholder) ---------- */
+.media {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.media img,
+.media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media.is-placeholder > span {
+  padding: 0 12px;
+  font: 700 15px/1.3 var(--font-body);
+  color: var(--ink);
+  text-align: center;
+}
